@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đổi Tiền Tệ</title>
+</head>
+<body>
+<h1> Ứng Dụng Chuyển Đổi Tiền Tệ</h1>
+<label> Nhập Số Tiền </label><br>
+<input type="number" id="NhapSoTien"/>
+
+<label> Tiền Gốc </label>
+<select id="from">
+    <option value="VND">VND</option>
+    <option value="USD">USD</option>
+    <option value="UR">UR</option>
+
+</select>
+<label> Tiền Đổi Qua </label>
+<select id="to">
+    <option value="VND">VND</option>
+    <option value="USD">USD</option>
+    <option value="UR">UR</option>
+
+</select>
+<button onclick="convert()"> Chuyển Đổi </button>
+<p id="result"></p>
+<script>
+    function convert()
+    {
+       let NhapSoTien = document.getElementById("NhapSoTien").value;
+       let from = document.getElementById("from").value;
+       let to = document.getElementById("to").value;
+
+       if (NhapSoTien === " ") {
+           document.getElementById("result").innerText =" Yêu Cầu Nhập Số Tiền ";
+           return;
+       }
+       let rate = {
+           VND: 1,
+           USD: 23000,
+           UR : 27000
+       };
+       let result = NhapSoTien * rate[from] / rate[to];
+       document.getElementById("result").innerText = "Số Tiền Đổi ra = " + result + " " + to;
+    }
+</script>
+
+
+</body>
+</html>

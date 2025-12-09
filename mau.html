@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chuyển Đổi Tiền Tệ</title>
+</head>
+<body>
+
+<h2>Ứng dụng chuyển đổi tiền tệ</h2>
+
+<!-- Amount: số tiền muốn đổi -->
+<label>Amount:</label>
+<input type="number" id="amount"><br><br>
+
+<!-- Chọn tiền gốc -->
+<label>From Currency:</label>
+<select id="from">
+    <option value="VND">VietNam</option>
+    <option value="USD">USD</option>
+    <option value="EUR">EUR</option>
+</select>
+
+<!-- Chọn tiền muốn đổi sang -->
+<label>To Currency:</label>
+<select id="to">
+    <option value="USD">USD</option>
+    <option value="VND">VND</option>
+    <option value="EUR">EUR</option>
+</select>
+
+<!-- Nút chuyển đổi -->
+<button onclick="convert()">Convert</button>
+
+<p id="result"></p>
+
+<script>
+    function convert() {
+        // Lấy số tiền
+        let amount = document.getElementById("amount").value;
+
+        // Lấy loại tiền gốc và tiền đích
+        let from = document.getElementById("from").value;
+        let to = document.getElementById("to").value;
+
+        // Nếu không nhập số tiền → báo lỗi
+        if (amount === "") {
+            document.getElementById("result").innerText = "Vui lòng nhập số tiền!";
+            return;
+        }
+
+        // Tỉ giá đơn giản (tự đặt theo bài học cơ bản)
+        let rate = {
+            VND: 1,
+            USD: 25000,
+            EUR: 27000
+        };
+
+        // Công thức đổi tiền:
+        //   Đổi tiền gốc → VND → tiền đích
+        let result = amount * rate[from] / rate[to];
+
+        // Hiển thị kết quả
+        document.getElementById("result").innerText =
+            "Result: " + result.toFixed(4) + " " + to;
+    }
+</script>
+
+</body>
+</html>
