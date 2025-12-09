@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ứng Dụng Máy Tính</title>
+</head>
+<body>
+<h1>Ứng Dụng Máy Tính</h1>
+<label> Nhập Số Thứ Nhất </label><br>
+<input type="number" id="SoThuNhat"/>
+<br>
+<label> Nhập Số Thứ Hai </label><br>
+<input type="number" id="SoThuHai"/>
+<br><br>
+
+<button onclick="cong()">Phép Cộng </button>
+<button onclick="tru()">Phép Trừ </button>
+<button onclick="nhan()">Phép Nhân </button>
+<button onclick="chia()">Phép Chia </button>
+<p id="result"/>
+
+<script>
+function cong(){
+    let a = Number(document.getElementById("SoThuNhat").value);
+    let b = Number(document.getElementById("SoThuHai").value);
+    document.getElementById("result").innerText = "Kết Quả = " + (a + b);
+}
+
+
+function tru(){
+    let a = Number(document.getElementById("SoThuNhat").value);
+    let b = Number(document.getElementById("SoThuHai").value);
+    document.getElementById("result").innerText = "Kết Quả = " + (a - b);
+}
+
+
+function nhan(){
+    let a = Number(document.getElementById("SoThuNhat").value);
+    let b = Number(document.getElementById("SoThuHai").value);
+    document.getElementById("result").innerText = "kết Quả = " + (a * b );
+}
+
+
+function chia() {
+    let a = Number(document.getElementById("SoThuNhat").value);
+    let b = Number(document.getElementById("SoThuHai").value);
+    if (b === 0) {
+        document.getElementById("result").innerText = "Không thể chia cho 0!";
+        return;
+    }
+    document.getElementById("result").innerText = "Kết Quả = " + (a / b);
+}
+
+</script>
+
+</body>
+</html>
