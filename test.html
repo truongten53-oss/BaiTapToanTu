@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chuyển độ C sang độ F</title>
+</head>
+<body>
+
+<h2>Chuyển độ C sang độ F</h2>
+
+<label>Nhập độ C:</label>
+<input type="number" id="celsius">
+
+<button onclick="convert()">Chuyển đổi</button>
+
+<p id="result"></p>
+
+<script>
+    function convert() {
+        let c = document.getElementById("celsius").value;
+
+        if (c === "") {
+            document.getElementById("result").innerText = "Vui lòng nhập giá trị!";
+            return;
+        }
+
+        // Công thức đổi độ C sang độ F
+        let f = (c * 9/5) + 32;
+
+        document.getElementById("result").innerText =
+            c + "°C = " + f.toFixed(2) + "°F";
+    }
+</script>
+
+</body>
+</html>

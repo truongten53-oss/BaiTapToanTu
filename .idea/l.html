@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tính Diện Tích Hình Tròn</title>
+</head>
+<body>
+
+<h2>Tính Diện Tích Hình Tròn</h2>
+
+<label>Nhập bán kính (r): </label>
+<input type="number" id="radius">
+
+<button onclick="calc()">Tính Diện Tích</button>
+
+<p id="result"></p>
+
+<script>
+    function calc() {
+        let r = document.getElementById("radius").value;
+
+        if (r === "") {
+            document.getElementById("result").innerText = "Vui lòng nhập giá trị !";
+            return;
+        }
+
+        let S = Math.PI * r * r;  // S = π * r^2
+
+        document.getElementById("result").innerText =
+            "Diện tích = " + S.toFixed(2);
+    }
+</script>
+
+</body>
+</html>

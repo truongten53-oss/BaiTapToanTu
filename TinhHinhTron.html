@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title> Diện Tích Hình Tròn </title>
+</head>
+<body>
+<h1> Diện Tích Hình Tròn</h1>
+
+<label> Nhập Bán Kính (r) : </label>
+<input type="number" id="radius">
+
+<button onclick="convert()">Tính</button>
+
+<p id="result"></p>
+
+<script>
+    function convert() {
+        let r = document.getElementById("radius").value;
+
+if (r === "") {
+    document.getElementById("result").innerHTML = "Vui Lòng Nhập Giá Trị";
+    return;
+}
+let S = Math.PI * r * r;
+
+document.getElementById("result").innerHTML = "Diện tích = " + S.toFixed(2);
+
+    }
+</script>
+</body>
+</html>

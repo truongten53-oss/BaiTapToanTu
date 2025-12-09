@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bảng Đổi NHiệt Độ</title>
+</head>
+<body>
+<h1> Chuyển Đổi Nhiệt Độ </h1>
+
+<label>Nhập Độ C :  </label>
+<input type="number" id="celinuts">
+
+<button onclick="convert()">Chuyển Đổi </button>
+
+<p id="result"/>
+
+<script>
+    function convert() {
+        let c = document.getElementById("celinuts").value;
+
+if (c === "") {
+    document.getElementById("result").innerText = "Vui Lòng Nhập Giá Trị ";}
+    else{
+        let f = (c * 9/5) + 32;
+        document.getElementById("result").innerText =  c + "*C"  +  " Bằng "  +  f.toFixed(2)+ "*F"
+    }
+
+
+
+    }
+</script>
+</body>
+</html>
